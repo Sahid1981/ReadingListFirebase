@@ -10,8 +10,20 @@ export function useReadingList() {
     useEffect(() => {
         const q = query(collection(firestore, BOOKS), orderBy("createdAt", "desc"));
         const unsubscribe = onSnapshot(q, (snapshot) => {
-            console.log(snapshot.size);
+            const bookList: Book[] = snapshot.docs.map((book) => ({
+                id: book.id,
+                title: book.data().title,
+                read: book.data().read
+            }))
+            setBooks(bookList);
+            setLoading(false);
+            setError(null)
+            
+        }, (error) => {
+            setError(error.message);
+            setLoading(false);
         });
+        
         return unsubscribe;
     }, [])
 
