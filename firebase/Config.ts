@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore, collection, onSnapshot, query, orderBy } from "firebase/firestore";
+import { getFirestore, collection, onSnapshot, query, orderBy, addDoc, serverTimestamp, deleteDoc, doc } from "firebase/firestore";
 
 const firebaseConfig = {
     apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY,
@@ -14,4 +14,4 @@ const firebase = initializeApp(firebaseConfig);
 const firestore = getFirestore(firebase);
 const BOOKS =  "books"
 
-export { firestore, BOOKS, collection, query, orderBy, onSnapshot };
+export { firestore, BOOKS, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, deleteDoc, doc };
