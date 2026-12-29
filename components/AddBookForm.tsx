@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Alert, View, TextInput, Button } from "react-native"
+import { Alert, View, TextInput, Button , StyleSheet} from "react-native"
 
 type Props = {
     onAdd: (title: string) => Promise<void>;
@@ -28,9 +28,25 @@ export default function AddBookForm({ onAdd } : Props) {
     }
 
     return(
-    <View>
-        <TextInput value={title} onChangeText={setTitle} placeholder="Book" />
+    <View style={styles.form}>
+        <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="Book" />
         <Button title="Add" onPress={bookAdd} disabled={sending} />
     </View>
     );
 }
+
+const styles = StyleSheet.create({
+    form: {
+        flexDirection: "row",
+        alignItems: "center",
+        marginBottom: 16,
+        gap: 8,
+    },
+    input: {
+        flex: 1,
+        paddingVertical: 8,
+        borderWidth: 1,
+        borderColor: "#ccc",
+        borderRadius: 6,
+    },
+});

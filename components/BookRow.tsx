@@ -25,8 +25,8 @@ export default function BookRow({ book, onRemove, onToggle }: Props) {
     };
     
     return (
-    <View>
-        <Pressable onPress={toggleRead}>
+    <View style={styles.row}>
+        <Pressable onPress={toggleRead} style={styles.title}>
         <Text style={book.read && styles.read}>{book.title}</Text>
         </Pressable>
         <Button title="Delete" onPress={bookRemove} />
@@ -39,5 +39,15 @@ const styles = StyleSheet.create({
         textDecorationLine: "line-through",
         color: "gray",
     },
+    row: {
+        flexDirection: "row",
+        paddingVertical: 8,
+        alignItems: "center",
+        borderBottomWidth: 1,
+        borderBottomColor: "#ddd",
+    },
+    title: {
+        flex: 1,
+    }
 });
 

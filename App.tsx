@@ -11,16 +11,17 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <SafeAreaView style={styles.container}>
-      <AddBookForm onAdd={addBook} />
-      {loading ? <ActivityIndicator></ActivityIndicator> :
-      error ? <Text>error: {error}</Text> :
-        <FlatList
-          data={books}
-          keyExtractor={(book) => book.id}
-          renderItem={({ item }) => <BookRow book={item} onRemove={removeBook} onToggle={toggleRead}/>}
-          ListEmptyComponent={<Text>No books yet.</Text>}
-        />
-      }
+        <Text style={styles.heading}>Reading List</Text>
+          <AddBookForm onAdd={addBook} />
+          {loading ? <ActivityIndicator></ActivityIndicator> :
+          error ? <Text>error: {error}</Text> :
+            <FlatList
+              data={books}
+              keyExtractor={(book) => book.id}
+              renderItem={({ item }) => <BookRow book={item} onRemove={removeBook} onToggle={toggleRead}/>}
+              ListEmptyComponent={<Text>No books yet.</Text>}
+            />
+          }
       <StatusBar style="auto" />
       </SafeAreaView>
     </SafeAreaProvider>
@@ -28,8 +29,15 @@ export default function App() {
 }
 
 const styles = StyleSheet.create({
+  heading: {
+    fontWeight: "bold",
+    fontSize: 20,
+    textAlign: "center",
+    marginBottom: 16,
+  },
   container: {
     flex: 1,
     backgroundColor: '#fff',
+    padding: 16,
   },
 });
