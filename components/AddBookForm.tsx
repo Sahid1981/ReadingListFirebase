@@ -10,7 +10,7 @@ export default function AddBookForm({ onAdd } : Props) {
 
     const bookAdd = async () => {
         const cleanTitle = title.trim()
-        if (cleanTitle == "") {
+        if (cleanTitle === "") {
             setTitle("");
             return;
         }
@@ -20,6 +20,7 @@ export default function AddBookForm({ onAdd } : Props) {
             await onAdd(cleanTitle);
             setTitle("");
         } catch (error) {
+            console.error("Failed to add book", error);
             Alert.alert("Error", "Could not add book");
         }
         finally {
@@ -45,6 +46,7 @@ const styles = StyleSheet.create({
     input: {
         flex: 1,
         paddingVertical: 8,
+        paddingHorizontal: 8,
         borderWidth: 1,
         borderColor: "#ccc",
         borderRadius: 6,

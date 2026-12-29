@@ -12,6 +12,7 @@ export default function BookRow({ book, onRemove, onToggle }: Props) {
         try {
             await onRemove(book.id);
         } catch (error) {
+            console.error("Failed to remove book", error);
             Alert.alert("Error", "Could not remove book");
         }
     };
@@ -20,6 +21,7 @@ export default function BookRow({ book, onRemove, onToggle }: Props) {
         try {
             await onToggle(book.id, book.read);
         } catch (error) {
+            console.error("Failed change read status", error);
             Alert.alert("Error", "Could not change read status");
         }
     };
