@@ -6,7 +6,7 @@ import BookRow from './components/BookRow';
 import AddBookForm from './components/AddBookForm';
 
 export default function App() {
-  const { books, loading, error, addBook, removeBook} = useReadingList();
+  const { books, loading, error, addBook, removeBook, toggleRead} = useReadingList();
   
   return (
     <SafeAreaProvider>
@@ -17,7 +17,7 @@ export default function App() {
         <FlatList
           data={books}
           keyExtractor={(book) => book.id}
-          renderItem={({ item }) => <BookRow book={item} onRemove={removeBook} />}
+          renderItem={({ item }) => <BookRow book={item} onRemove={removeBook} onToggle={toggleRead}/>}
           ListEmptyComponent={<Text>No books yet.</Text>}
         />
       }

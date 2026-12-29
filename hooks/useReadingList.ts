@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { Book } from "../types/Books"
-import { BOOKS, firestore, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, deleteDoc, doc } from "../firebase/Config";
+import { BOOKS, firestore, collection, query, orderBy, onSnapshot, addDoc, serverTimestamp, deleteDoc, doc, updateDoc } from "../firebase/Config";
 
 export function useReadingList() {
     const [books, setBooks] = useState<Book[]>([]);
@@ -40,5 +40,10 @@ export function useReadingList() {
         await deleteDoc(doc(firestore, BOOKS, id));
     }
 
-    return { books, loading, error, addBook, removeBook }
+    const toggleRead = async (id:string, read:boolean) => {
+        await updateDoc(doc(firestore, BOOKS, id), {read: !read});
+        
+    }
+
+    return { books, loading, error, addBook, removeBook, toggleRead }
 }
